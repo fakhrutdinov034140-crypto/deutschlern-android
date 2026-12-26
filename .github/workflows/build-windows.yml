@@ -1,0 +1,41 @@
+name: Build DeutschLern Windows Installer
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'deutschlern-win.zip'
+      - '.github/workflows/build-windows.yml'
+
+jobs:
+  build-win:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Unpack Windows desktop sources
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path winbuild | Out-Null
+          Expand-Archive -Path deutschlern-win.zip -DestinationPath winbuild -Force
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Electron and build Windows Setup EXE
+        working-directory: winbuild
+        shell: pwsh
+        run: |
+          npm install
+          npx electron-builder --win nsis --x64
+
+      - name: Upload DeutschLern-Setup.exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: DeutschLern-Windows-Setup
+          path: winbuild/dist/DeutschLern-Setup.exe
+          retention-days: 30
