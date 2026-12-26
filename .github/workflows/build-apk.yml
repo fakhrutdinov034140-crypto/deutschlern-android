@@ -15,7 +15,7 @@ jobs:
 
       - name: Unpack DeutschLern sources
         run: |
-          unzip -o deutschlern-src.zip
+          unzip -o deutschlern-src.zip || [ $? -eq 1 ]
           mkdir -p /tmp/dl_icons
           cp -r android/app/src/main/res/mipmap-* /tmp/dl_icons/ || true
 
