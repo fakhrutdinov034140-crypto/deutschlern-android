@@ -16,6 +16,9 @@ jobs:
       - name: Unpack DeutschLern sources
         run: |
           unzip -o deutschlern-src.zip || [ $? -eq 1 ]
+          
+          chmod -R u+rwX android www
+
           mkdir -p /tmp/dl_icons
           cp -r android/app/src/main/res/mipmap-* /tmp/dl_icons/ || true
 
@@ -33,7 +36,7 @@ jobs:
       - name: Install Capacitor and build Android project
         run: |
           npm install
-          chmod -R u+w android www && rm -rf android
+          rm -rf android
           npx cap add android
           cp -r /tmp/dl_icons/mipmap-* android/app/src/main/res/ || true
           npx cap sync android
