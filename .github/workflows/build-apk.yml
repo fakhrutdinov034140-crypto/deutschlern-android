@@ -33,7 +33,7 @@ jobs:
       - name: Install Capacitor and build Android project
         run: |
           npm install
-          rm -rf android
+          chmod -R u+w android www && rm -rf android
           npx cap add android
           cp -r /tmp/dl_icons/mipmap-* android/app/src/main/res/ || true
           npx cap sync android
